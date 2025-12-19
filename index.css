@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    height: 100dvh;
+  }
+
+  html,
+  body {
+    height: 100dvh;
+    @apply bg-void-bg text-mono-white overflow-hidden touch-manipulation antialiased;
+    font-feature-settings: "tnum" on, "zero" on;
+    font-family: 'JetBrains Mono', monospace;
+    overscroll-behavior-y: none;
+    position: fixed;
+    width: 100%;
+  }
+}
+
+@layer utilities {
+  .void-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.9) 100%);
+    z-index: 5;
+  }
+
+  .void-glass {
+    @apply relative overflow-hidden border border-white/10;
+    background: rgba(17, 17, 17, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .tap-highlight {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
